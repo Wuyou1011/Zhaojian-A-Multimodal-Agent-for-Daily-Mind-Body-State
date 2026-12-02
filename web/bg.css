@@ -1,0 +1,48 @@
+/* 照见 · 预设背景主题（X / 6.4）
+ * 通过 <body data-bg="ice|dusk|lilac"> 切换三套背景；未设置时回退到默认湖光。
+ * 卡片在 glass.css / spaces.css 中使用半透明毛玻璃底，因此背景不需过深即可保证
+ * 文字与按钮的可读性。图片素材预留位：--bg-image 为空即纯渐变。
+ *
+ * 约定：第二、三套如需叠加真实图片（夕阳图 / 心理抚慰照），把图片放到
+ *   web/media/ 下，然后在 profile.js 中给对应主题设置 --bg-image: url(...)。
+ */
+body {
+  /* 占位：后续接真实背景图时填入地址，如 url("/media/sunset.webp") */
+  --bg-image: "";
+}
+
+/* 默认「湖光」：与应用原有配色一致，不额外覆盖。 */
+
+/* —— 第一套 · 蓝白 · 简约 —— */
+body[data-bg="ice"] {
+  background-image:
+    radial-gradient(ellipse at 84% -8%, #dceaf9 0%, transparent 52%),
+    linear-gradient(150deg, #f4f9ff 0%, #e2ecfa 55%, #cddef4 100%);
+  background-attachment: fixed;
+}
+
+/* —— 第二套 · 黄昏 · 温暖（预留夕阳图位）—— */
+body[data-bg="dusk"] {
+  background-image:
+    var(--bg-image),
+    radial-gradient(ellipse at 80% 110%, #f7c98a 0%, transparent 55%),
+    linear-gradient(155deg, #ffe9c9 0%, #fbd198 45%, #efa47e 100%);
+  background-size: cover, auto, auto;
+  background-position: center bottom, 0 0, 0 0;
+  background-attachment: fixed;
+}
+
+/* —— 第三套 · 粉紫 · 柔和（预留心理抚慰图位）—— */
+body[data-bg="lilac"] {
+  background-image:
+    var(--bg-image),
+    radial-gradient(ellipse at 16% 4%, #ffe4ef 0%, transparent 52%),
+    linear-gradient(160deg, #fdf0f7 0%, #f0dcf2 52%, #d8c8f0 100%);
+  background-size: cover, auto, auto;
+  background-position: center bottom, 0 0, 0 0;
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-bg] { transition: background 0.35s ease; }
+}

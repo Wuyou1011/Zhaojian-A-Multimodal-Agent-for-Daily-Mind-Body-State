@@ -9,3 +9,9 @@
 .care-chart{width:100%;height:auto;max-height:196px;display:block;overflow:visible}.care-chart-wrap{overflow:hidden;background:linear-gradient(#edf6f0,#f8fbfa);border:1px solid #dce8e0;border-radius:14px;padding:9px}.care-chart-wrap figcaption{font-size:.78rem;color:#526d66}.care-space figure{margin:0}
 .care-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.care-actions label{flex:1;min-width:min(150px,100%)}.care-actions input,.care-actions select{width:100%}
 .care-space button{min-height:36px}.care-details{display:grid;gap:12px}.care-space [hidden]{display:none!important}.care-muted{color:#596e66}.care-space summary{cursor:pointer}
+
+/* 页面级 loading（G 模块） */
+.care-space .care-loading { display: grid; place-items: center; gap: 14px; min-height: 240px; }
+.care-loading p { margin: 0; color: #526d64; font-size: .95rem; }
+.care-loading .spinner { width: 32px; height: 32px; border: 3px solid #b5cfc7; border-top-color: #19554b; border-radius: 50%; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -20,6 +20,50 @@ const css = `
 .student-overlay {position:fixed;inset:0;z-index:8;background:#1e342d66;display:grid;place-items:center;padding:15px}
 .student-dialog {width:min(100%,460px);max-height:90dvh;overflow-y:auto;box-shadow:0 14px 60px #213b3226}.student-dialog .student-row{margin-bottom:12px}.student-dialog label small{float:right}
 @media(max-width:620px){.student-hero .mascot{right:3%;bottom:9%;transform:rotate(-6deg) scale(.51)}.student-hero>div:first-child{max-width:82%}.student-tabs button{padding:.4rem .65rem}.student-grid{gap:0}.student-module .pet-window{max-height:73dvh}.scores>div{padding:6px 3px}}
+@media(max-width:400px){.scores{gap:4px}.scores>div{padding:5px 2px}.scores strong{font-size:1.2rem}.student-dialog{padding:14px}.student-dialog .student-row button{font-size:.82rem}}
+/* 心理调节工具卡片（需求3） */
+.wellness-hero {position:relative; margin-bottom:18px; border:1px solid #cbdcd3; border-radius:22px; background:linear-gradient(140deg,#edf7f0,#f5faf3 55%,#eff7ec); box-shadow:0 9px 34px -20px #344f536b,inset 0 1px #fffffff5; overflow:hidden}
+.wellness-hero-inner {padding:clamp(22px,3.5vw,36px)}
+.wellness-hero h2 {margin:0 0 6px; font:700 clamp(1.35rem,2vw,1.8rem)/1.3 'Songti SC','Noto Serif SC','STSong',SimSun,serif; color:var(--lake-ink,#173e3a)}
+.wellness-hero .wellness-sub {margin:0 0 16px; font-size:.92rem; color:#48665b}
+.wellness-cats {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+.wellness-cats button {border:1px solid #b7d1c0; background:#f6fbf7; color:#305b4b; border-radius:12px; padding:8px 15px; font-size:.88rem; font-weight:600; cursor:pointer; transition:background .15s,border-color .15s}
+.wellness-cats button:hover {background:#e4f1e7}
+.wellness-cats .wcat-selected {background:#d3e8db; border-color:#548b72; color:#1b4639; box-shadow:inset 0 0 0 1px #7ca290}
+.wellness-method {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 16px; margin-bottom:9px; border:1px solid #cfe2d5; border-radius:16px; background:linear-gradient(135deg,#ffffff,#f3f9f3); transition:border-color .15s,box-shadow .15s}
+.wellness-method:hover {border-color:#9cbfaa; box-shadow:0 3px 14px #2b57462a}
+.wellness-method .wm-emoji {font-size:1.8rem; line-height:1; width:44px; text-align:center}
+.wellness-method .wm-body h3 {margin:0 0 4px; font:700 1.05rem/1.4 'Songti SC','Noto Serif SC','STSong',SimSun,serif; color:var(--lake-ink,#173e3a)}
+.wellness-method .wm-body p {margin:0; font-size:.85rem; color:#4e6c61; line-height:1.6}
+.wellness-method .wm-body .wm-theory {display:block; margin-top:6px; font-size:.76rem; color:#6e8a7c; font-style:italic}
+.wellness-method .wm-start {flex-shrink:0; white-space:nowrap}
+.wellness-custom {margin-top:18px; padding-top:16px; border-top:1px dashed #bdd6c6}
+.wellness-custom summary {font-weight:650; color:#2f5849; cursor:pointer; padding:4px 0}
+.wellness-custom-form {display:grid; gap:10px; margin-top:12px; padding:14px; border:1px solid #d9e7dc; border-radius:14px; background:#f8fdf8}
+.wellness-custom-form label {display:grid; gap:4px; font-weight:600; font-size:.86rem; color:#38574c}
+.wellness-custom-form input,.wellness-custom-form textarea {padding:8px 10px; border:1px solid #c7d8cc; border-radius:8px; font:inherit}
+.wellness-custom-form textarea {min-height:64px; resize:vertical}
+.wellness-custom-form .wm-form-row {display:flex; gap:10px; align-items:end; flex-wrap:wrap}
+.wellness-my-list {margin-top:12px; display:grid; gap:8px}
+@media(max-width:760px){.wellness-hero-inner{padding:18px 14px}.wellness-method{gap:10px;padding:12px}.wellness-method .wm-emoji{font-size:1.5rem;width:36px}}
+/* 假心理医生板块（首页最前面） */
+.doctors-panel {margin-bottom:16px; border:1px solid #bcd6ca; border-radius:20px; background:linear-gradient(135deg,#f6fdf8,#eef7f2); box-shadow:0 6px 28px -16px #2d52473b}
+.doctors-inner {padding:clamp(18px,3vw,30px)}
+.doctors-panel h2 {margin:0 0 4px; font:700 clamp(1.2rem,1.8vw,1.55rem)/1.35 'Songti SC','Noto Serif SC','STSong',SimSun,serif; color:#1b4639}
+.doctors-sub {margin:0 0 16px; font-size:.88rem; color:#577266}
+.doc-list {display:grid; gap:10px}
+.doc-card {display:grid; grid-template-columns:52px minmax(0,1fr) auto; grid-template-rows:auto auto; gap:6px 14px; padding:14px 16px; border:1px solid #d3e3d9; border-radius:16px; background:#ffffffd9; transition:border-color .15s,box-shadow .15s}
+.doc-card:hover {border-color:#94b9a6; box-shadow:0 3px 16px #2b574624}
+.doc-avatar {grid-row:1/3; width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#d5e8dd,#adccba); display:grid; place-items:center; font-size:1.8rem; border:2px solid #fff}
+.doc-info h3 {margin:0; font:700 1rem/1.35 'Songti SC','Noto Serif SC','STSong',SimSun,serif; color:#1b4639}
+.doc-title {font-weight:500; font-size:.76rem; color:#527a68; margin-left:6px}
+.doc-specialty {margin:3px 0 0; font-size:.82rem; color:#426656}
+.doc-phone {margin:2px 0 0; font-size:.82rem; color:#4c7060}
+.doc-toggle {grid-column:3; grid-row:1/3; align-self:center; font-size:.78rem; color:#265048; background:#eaf3ec; border:1px solid #bed3c6; border-radius:10px; padding:5px 10px; cursor:pointer; white-space:nowrap}
+.doc-toggle:hover {background:#d9e9de}
+.doc-detail {grid-column:2/4; padding:10px 14px; border-radius:12px; background:#f1f8f2; font-size:.85rem; color:#3d5f50; line-height:1.75}
+.doc-detail[hidden]{display:none}
+@media(max-width:760px){.doc-card{grid-template-columns:44px minmax(0,1fr) auto;padding:12px}.doc-avatar{width:44px;height:44px;font-size:1.5rem}}
 `;
 const dateText = (unix) => new Date(unix * 1000).toLocaleString('zh-CN', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' });
 const labels = {energy:'能量', tension:'紧绷', recovery:'恢复', mood:'心情'};
@@ -30,9 +74,15 @@ export async function renderStudent(root,ctx) {
   if(!document.getElementById('student-style')){const style=document.createElement('style');style.id='student-style';style.textContent=css;document.head.append(style);}
   const {api,escape:esc}=ctx;
   const req=(path,data)=>api('/api/student/'+path,data);
-  let [state,campus,journal,dayPlan,classCare]=await Promise.all([
-    req('overview'), api('/api/campus'), api('/api/journal'), api('/api/plan'), api('/api/care/student')
+  let [state,campus,journal,dayPlan,classCare,wellnessPresets,wellnessCustom,wellnessDoctors]=await Promise.all([
+    req('overview'), api('/api/campus'), api('/api/journal'), api('/api/plan'), api('/api/care/student'),
+    api('/api/wellness/presets'), api('/api/wellness/custom'), api('/api/wellness/doctors'),
   ]);
+  let wPresets = Array.isArray(wellnessPresets) ? wellnessPresets : [];
+  let wCustom = Array.isArray(wellnessCustom) ? wellnessCustom : [];
+  let wDoctors = Array.isArray(wellnessDoctors) ? wellnessDoctors : [];
+  let wCategory = '压力大';
+  let wLoaded = true;
   let offset=Date.now()/1000-state.now; let section='今日', dialog='', editing=null, clock;
   let actionKey=state.recommended, cardSource=null, status='';
   const button=(label,cmd,cls='',attrs='')=>`<button type="button" class="${cls}" data-cmd="${cmd}" ${attrs}>${label}</button>`;
@@ -64,30 +114,125 @@ export async function renderStudent(root,ctx) {
       ${rows?`<ol>${rows}</ol>`:`<p>${noItems}</p>`}
       <small>${dayPlan.items.length?'已保存的安排':picks.length?'建议时段，确认后加入今天':'可以从手记里选择一分钟行动'}</small></section>`;
   }
+  /* 假心理医生板块：3 个预设医生卡片 */
+  function renderDoctorsInline() {
+    if (!wDoctors.length) return '';
+    const cards = wDoctors.map(d => {
+      return `<article class="doc-card" data-doctor="${d.id}">
+        <div class="doc-avatar">${esc(d.avatar)}</div>
+        <div class="doc-info">
+          <h3>${esc(d.name)} <span class="doc-title">${esc(d.title)}</span></h3>
+          <p class="doc-specialty">擅长：${esc(d.specialty)}</p>
+          <p class="doc-phone">📞 ${esc(d.phone)}</p>
+        </div>
+        <button class="doc-toggle" data-doctoggle="${d.id}" aria-expanded="false">展开简介 ▼</button>
+        <div class="doc-detail" hidden>${esc(d.intro)}</div>
+      </article>`;
+    }).join('');
+    return `<section class="doctors-panel card" aria-labelledby="doctors-heading">
+      <div class="doctors-inner">
+        <h2 id="doctors-heading">👨‍⚕️ 心理咨询师 · 随时可以联系</h2>
+        <p class="doctors-sub">以下为本校合作心理咨询师，点击可查看简介，电话可直接拨打。</p>
+        <div class="doc-list">${cards}</div>
+      </div>
+    </section>`;
+  }
+  /* 心理调节工具卡片的 HTML 生成器 */
+  function renderWellnessInline() {
+    const currentCat = wPresets.find(c => c.category === wCategory) || wPresets[0] || null;
+    const catButtons = wPresets.map(cat =>
+      `<button class="${cat.category === wCategory ? 'wcat-selected' : ''}" data-wcat="${esc(cat.category)}">${esc(cat.emoji)} ${esc(cat.category)}</button>`
+    ).join('');
+    const methods = currentCat ? currentCat.methods.map(m => {
+      return `<section class="wellness-method">
+        <span class="wm-emoji" aria-hidden="true">${esc(m.emoji)}</span>
+        <div class="wm-body">
+          <h3>${esc(m.title)}</h3>
+          <p>${esc(m.description)}</p>
+          <span class="wm-theory">💡 ${esc(m.theory)}</span>
+        </div>
+        <button class="wm-start primary" data-wmethod="${m.id}" data-wcategory="${esc(currentCat.category)}">开始 ${m.seconds / 60} 分钟 →</button>
+      </section>`;
+    }).join('') : '<p>暂时没有推荐的方法。</p>';
+    const customList = wCustom.map(m => {
+      return `<section class="wellness-method">
+        <span class="wm-emoji" aria-hidden="true">✨</span>
+        <div class="wm-body">
+          <h3>${esc(m.title)}</h3>
+          <p>${esc(m.description)}</p>
+        </div>
+        <button class="wm-start" data-wmethod="custom_${m.id}" data-wcategory="${esc(m.category)}">开始 ${m.seconds / 60} 分钟 →</button>
+      </section>`;
+    }).join('');
+    return `<section class="wellness-hero card" aria-labelledby="wellness-heading">
+      <div class="wellness-hero-inner">
+        <h2 id="wellness-heading">现在感觉怎么样？</h2>
+        <p class="wellness-sub">选一个最接近你此刻感受的分类，照着做就好。</p>
+        <div class="wellness-cats" role="tablist">${catButtons}</div>
+        <div class="wellness-methods">${methods}</div>
+        <details class="wellness-custom">
+          <summary>＋ 添加我自己的放松方法</summary>
+          <form class="wellness-custom-form" data-wform="custom">
+            <label>分类<select name="wcat"><option value="其他">其他</option>${wPresets.map(cat => `<option value="${esc(cat.category)}">${esc(cat.category)}</option>`).join('')}</select></label>
+            <label>方法名称<input name="wtitle" maxlength="60" placeholder="例如：看一集喜欢的老剧" required></label>
+            <label>简单说明<textarea name="wdesc" maxlength="200" placeholder="写下具体的步骤" required></textarea></label>
+            <label>预计时长（秒）<input name="wseconds" type="number" value="120" min="30" max="900"></label>
+            <div class="wm-form-row"><button class="primary" type="submit">保存到我的方法库</button></div>
+          </form>
+        </details>
+        ${customList ? `<div class="wellness-my-list">${customList}</div>` : ''}
+      </div>
+    </section>`;
+  }
   function today(){
     const snapshot=state.snapshots[0];
     const last=journal.entries.find(e=>e.state==='published') || journal.entries[0];
     const story=last?.story||last?.caption||'';
     const status=last?`<div class="zj-entry-preview">${last.words.map(w=>`<span>${esc(w)}</span>`).join('')}<blockquote>${story?esc(story.slice(0,110))+(story.length>110?'…':''):'留下一张照片，也是一种记录。'}</blockquote></div>`:empty('一张照片、几个词，或一段还没想清楚的话，都能成为第一篇手记。');
     const quick=`<details class="zj-quick"><summary>身体线索与快速自评</summary>${evidence()}${snapshot?`<div class="scores">${Object.entries(labels).map(([k,v])=>`<div><small>${v}</small><strong>${snapshot[k]}<small> / 5</small></strong></div>`).join('')}</div><p>${tag('上次自评 · '+dateText(snapshot.at))} ${esc(snapshot.note)}</p>${button('更正自评','correct','',`data-id="${snapshot.id}"`)} ${!cardFor('snapshot',snapshot.id)?button('自评打卡领卡','check','',`data-source="snapshot" data-id="${snapshot.id}"`):''}`:''} ${button('新增快速自评','snapshot')}</details>`;
+    // 首屏“现在可以做什么”助手：唯一标题 + 推荐行动内容，不再重复使用带标题的 nextAction()。
+    const a0=active();
+    const kind0=a0?a0.kind:actionKey;
+    const c0=state.catalog[kind0];
+    const actionBody=a0
+      ? `<p class="eyebrow">计时中</p><h3>${esc(c0.title)}</h3><p>${esc(c0.description)}</p><p><strong data-clock></strong></p>`
+      : `<p class="eyebrow">约 ${c0.seconds/60} 分钟</p><h3>${esc(c0.title)}</h3><p>${esc(c0.description)}</p>`;
+    const actionBtn=a0
+      ? `<div class="nh-actions">${button('结束并反馈','feedback','primary')} ${button('退出行动','cancel')}</div>`
+      : `<div class="nh-actions">${button('开始这个行动 →','start','primary',`data-kind="${kind0}"`)} <a class="zj-more-link" href="#plan">查看今天的安排 ↗</a></div>`;
+    const moreEntry=`<details class="zj-more-dock" open>
+        <summary>从今天开始，照见陪你做三件事</summary>
+        <div class="zj-more-list">
+          <a class="zj-dock-link" href="#journal"><span>📝</span>记录此刻状态 · 写心情手记</a>
+          <a class="zj-dock-link" href="#data"><span>📊</span>设备数据 · 导入穿戴记录</a>
+          <a class="zj-dock-link" href="#care"><span>💬</span>心理支持 · 求助与老师关怀</a>
+        </div>
+      </details>`;
     return `<div class="student-today">
+      ${renderDoctorsInline()}
+      ${renderWellnessInline()}
       <section class="student-home-hero" aria-labelledby="student-today-heading">
         <div class="student-home-intro">
-          <h1 id="student-today-heading">收下今天的<br>一个瞬间。</h1>
-          <p>用文字、照片或几个词，记下现在的感受。</p>
+          <h1 id="student-today-heading">现在，<br>先照顾好这一下。</h1>
+          <p>记下此刻的状态，挑一件现在就能做的小事。</p>
           <div class="hero-actions">
-            <a class="zj-journal-link" href="#journal">写手记 <span aria-hidden="true">→</span></a>
-            <a class="zj-plan-link" href="#plan">一日规划</a>
+            <a class="zj-journal-link" href="#journal">记录状态 <span aria-hidden="true">→</span></a>
+            <a class="zj-plan-link" href="#plan">今日安排</a>
           </div>
         </div>
       </section>
       ${classCare.invitations.length?`<a class="class-invite-link" href="#care">你有 ${classCare.invitations.length} 条班级邀请 <strong>查看邀请 →</strong></a>`:''}
+      <section class="card zj-now-action" aria-labelledby="zj-now-heading">
+        <div class="zj-now-head"><h2 id="zj-now-heading">${a0?'进行中的小行动':'给现在的一件小事'}</h2><a class="zj-more-link" href="#plan">我的安排 ↗</a></div>
+        <div class="zj-now-body">${actionBody}</div>
+        ${actionBtn}
+      </section>
       <div class="student-today-grid">
         ${block(last?'最近的心情手记':'心情手记',`${status}<a class="student-journal-history" href="#journal">打开我的手记 <span aria-hidden="true">→</span></a>${quick}`)}
         ${dayAtGlance()}
       </div>
-      ${active()?nextAction():''}
-      ${campus.hints.length?block('校园提醒',campus.hints.map(h=>`<p>${esc(h)}</p>`).join('')+'<a href="#campus">打开校园日程 →</a>'):''}
+      ${moreEntry}
+      ${campus.hints.length?`<details class="zj-campus-dock"><summary>校园提醒 · ${campus.hints.length} 项 · 打开 →</summary>${campus.hints.map(h=>`<p>${esc(h)}</p>`).join('')}<a class="zj-more-link" href="#campus">打开校园日程 ↗</a></details>`:''}
     </div>`;
   }
   function actions(){
@@ -112,7 +257,31 @@ export async function renderStudent(root,ctx) {
   }
   function error(e){const box=root.querySelector('.student-dialog [data-error]')||root.querySelector('[data-page-error]'); if(box){box.textContent=e.message;box.scrollIntoView({block:'nearest'});}}
   async function sync(msg=''){state=await req('overview');offset=Date.now()/1000-state.now;status=msg;paint();}
-  root.onclick=async e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const {cmd,id,kind,source}=b.dataset;status='';try{
+  root.onclick=async e=>{const b=e.target.closest('[data-cmd]'),w=e.target.closest('[data-wcat]'),wm=e.target.closest('[data-wmethod]'),dt=e.target.closest('[data-doctoggle]');status='';try{
+    /* ── 医生卡片展开/收起 ── */
+    if(dt){
+      const id=dt.dataset.doctoggle;
+      const card=dt.closest('.doc-card');
+      const detail=card.querySelector('.doc-detail');
+      const expanded=detail.hasAttribute('hidden');
+      detail.toggleAttribute('hidden',!expanded);
+      dt.setAttribute('aria-expanded',expanded);
+      dt.textContent=expanded?'收起简介 ▲':'展开简介 ▼';
+      return;
+    }
+    /* ── 心理调节卡片交互 ── */
+    if(w){
+      if(w.dataset.wcat){wCategory=w.dataset.wcat;const allBtns=root.querySelectorAll('.wellness-cats button');allBtns.forEach(btn=>btn.classList.toggle('wcat-selected',btn.dataset.wcat===wCategory));paint();return;}
+    }
+    if(wm){
+      try { await api('/api/wellness/use', {id: wm.dataset.wmethod, category: wm.dataset.wcategory}); } catch {}
+      status = '已开始。完成后回来记录感受。';
+      paint();
+      return;
+    }
+    /* ── 原有 data-cmd 委托 ── */
+    if(!b)return;
+    const {cmd,id,kind,source}=b.dataset;
     if(cmd==='section'){section=b.dataset.section;} else if(cmd==='snapshot'||cmd==='correct'){editing=id?state.snapshots.find(r=>r.id===Number(id)):null;dialog='snapshot';}
     else if(cmd==='close'){dialog='';editing=null;}else if(cmd==='choose'||cmd==='replay'){if(active()&&active().kind!==kind)throw new Error('请先完成或退出当前行动');actionKey=kind;section='行动';}
     else if(cmd==='start'){await req('start',{kind});return await sync('行动已开始。');}else if(cmd==='cancel'){if(!confirm('退出这次行动？'))return;await req('cancel',{id:active().id});return await sync('已退出本次行动。');}
@@ -121,7 +290,22 @@ export async function renderStudent(root,ctx) {
     else if(['delcard','delmemory','delobs'].includes(cmd)){if(!confirm('确定删除这条私人记录？'))return;await req(({delcard:'card-delete',delmemory:'memory-delete',delobs:'observation-delete'})[cmd],{id:Number(id)});return await sync('记录已删除。');}
     else if(cmd==='experiment'){await req('experiment',{week:state.weekly.since,change:b.dataset.change});return await sync();}paint();
   }catch(err){error(err);}};
-  root.onsubmit=async e=>{const form=e.target.closest('form[data-form]');if(!form)return;e.preventDefault();const d=Object.fromEntries(new FormData(form));const key=form.dataset.form;const submit=form.querySelector('button');submit.disabled=true;try{
+  root.onsubmit=async e=>{const form=e.target.closest('form[data-form]'),wf=e.target.closest('form[data-wform]');if(!form&&!wf)return;e.preventDefault();const submit=e.target.querySelector('button')||form?.querySelector('button')||wf?.querySelector('button');if(submit)submit.disabled=true;
+  /* 心理调节自定义方法表单 */
+  if(wf){
+    const d=Object.fromEntries(new FormData(wf));
+    if(!d.wtitle||!d.wdesc){error(new Error('请填写名称和说明'));submit.disabled=false;return;}
+    try{
+      await api('/api/wellness/custom',{category:d.wcat||'其他',title:d.wtitle,description:d.wdesc,seconds:Number(d.wseconds)||120});
+      // 重新获取自定义方法列表
+      wCustom = await api('/api/wellness/custom');
+      status='自定义方法已保存。';
+      paint();
+    }catch(err){error(err);}
+    finally{submit.disabled=false;}
+    return;
+  }
+  try{
     if(key==='snapshot'){for(const k of Object.keys(labels))d[k]=Number(d[k]);if(editing)d.id=editing.id;await req('snapshot',d);section='今日';}
     if(key==='finish'){await req('finish',{id:active().id,feedback:d.feedback});section='行动';}
     if(key==='card'){await req(editing?'card-edit':'card',editing?{id:editing.id,note:d.note}:{...cardSource,note:d.note});section='成长卡';}
