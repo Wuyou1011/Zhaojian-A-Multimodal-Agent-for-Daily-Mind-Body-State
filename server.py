@@ -24,11 +24,12 @@ import registration
 from desktop_launch import DesktopPetLauncher, LaunchError
 import care
 import planner
+import wellness
 from registration import password_hash
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / 'web'
-MODULES = (student, campus, manager, personal, ops, journal, pet, companion_ai, care, planner)
+MODULES = (student, campus, manager, personal, ops, journal, pet, companion_ai, care, planner, wellness)
 PUBLIC_FIELDS = ('id', 'username', 'name', 'role', 'cohort')
 DEMO_USERS = [('lin', '林同学', 'student', '软件一班'), ('zhou', '周同学', 'student', '软件二班'), ('chen', '陈老师', 'manager', '软件一班'), ('wu', '吴老师', 'manager', '软件二班'), ('ops', '运营体验员', 'operator', '软件一班')]
 

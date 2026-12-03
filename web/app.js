@@ -1,11 +1,12 @@
 import {renderPlan} from './planner.js';
-import {renderProfile} from './profile.js';
+import {renderProfile, applyBg} from './profile.js';
 import {renderCareStudent,renderCareManager} from './care.js';
 import {renderAuth} from './auth.js';
 import {renderJournal} from './journal.js';
 import {mountPet} from './pet.js';
 import {renderOps} from './ops.js';
 import {renderData} from './data.js';
+import {renderVitals} from './vitals.js';
 import {renderStudent} from './student.js';
 import {renderCampus,renderPrivacy,renderCampusAdmin} from './campus.js';
 import {renderManager,renderSharing} from './manager.js';
@@ -51,7 +52,8 @@ const pages={
   plan:['我的一日规划',renderPlan], campus:['校园日程',renderCampus],
   sharing:['求助与共享',renderSharing], care:['班级与授权',renderCareStudent],
   privacy:['经期与授权',renderPrivacy], profile:['个人资料',renderProfile],
-  data:['设备与数据',renderData], ops:['行动库',renderOps], manage:['管理工作台',renderManager],
+  data:['设备与数据',renderData], vitals:['健康趋势',renderVitals],
+  ops:['行动库',renderOps], manage:['管理工作台',renderManager],
   roster:['班级与关怀',renderCareManager],publish:['校园公告',renderCampusAdmin]
 };
 art.roster=art.care;
@@ -60,7 +62,7 @@ let petOwner=null;
 function groupsFor(account){
   if(account.role==='manager')return [['班级工作',['manage','roster','publish']]];
   if(account.role==='operator')return [['内容运营',['ops']]];
-  const mine=['care','sharing','data'];
+  const mine=['vitals','care','sharing','data'];
   if(account.gender==='female')mine.push('privacy');
   mine.push('profile');
   return [['日常',['student','journal','plan','campus']],['我的空间',mine]];
@@ -131,5 +133,6 @@ async function render(){
   }
 }
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();});
+applyBg();  /* 应用已保存的预设背景（刷新后保留） */
 try{await reloadUser();}
 catch(e){app.textContent='无法连接照见服务，请确认启动窗口仍在运行后刷新。';}
