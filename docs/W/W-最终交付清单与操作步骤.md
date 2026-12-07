@@ -170,11 +170,11 @@ git status --short
 
 ### 9.1 三项检查复核结果
 
-| # | 检查项 | 结果 |
-| --- | --- | --- |
+| # | 检查项             | 结果                                                                                                        |
+| - | --------------- | --------------------------------------------------------------------------------------------------------- |
 | 1 | VS Code 保存所有标签页 | ✅ 通过：VS Code 未运行、无热退出备份；磁盘 `web/*.js` 含全部修复点（`pendingHash`、`snapshotCache`、`LABEL2KEY`），`node --check` 全过 |
-| 2 | 服务返回 JSON | ✅ 通过（已修正）：原为 exit 7、服务已停；现已启动并探活返回 `{"user": null, "demo": true, "desktop_pet": true}`，8767 LISTENING |
-| 3 | 不误传数据库 | ✅ 通过：`git status` 仅 3 个 `M` + `?? day1-evidence/` + `?? docs/`；`.local/` 仍被 `.gitignore:3` 忽略 |
+| 2 | 服务返回 JSON       | ✅ 通过（已修正）：原为 exit 7、服务已停；现已启动并探活返回 `{"user": null, "demo": true, "desktop_pet": true}`，8767 LISTENING     |
+| 3 | 不误传数据库          | ✅ 通过：`git status` 仅 3 个 `M` + `?? day1-evidence/` + `?? docs/`；`.local/` 仍被 `.gitignore:3` 忽略             |
 
 ### 9.2 已完成的准备动作
 
@@ -193,3 +193,24 @@ git status --short
 - [ ] 把 `W-第7天-验收与演示准备.md` 第八节发给 B，附一页摘要 / 性能记录 / 运行说明
 - [ ] 等 B 打勾第九节第 11 条
 - [ ] 打包时**不要勾选** `软创\Zhaojian-A-Multimodal-Agent-for-Daily-Mind-Body-State`（残缺旧 fork，无 `server.py` 与 `web\`）；该目录保留未动
+
+---
+
+## 十、PR 已发送（2026-12-07）
+
+> 本节为**增补**，上面原有正文未改动。
+
+- **PR**：[ddddoki/ZhaoJian…#23](https://github.com/ddddoki/ZhaoJian-A-Multimodal-Agent-for-Daily-Mind-Body-State/pull/23) — `W: 一周改进交付（性能与数据验证记录 + 说明文档 + 证据截图）`，状态 open。
+- **方向**：`Wuyou1011:w/week1-delivery` → `ddddoki:main`；80 个**新增文件**，不改任何现有代码。
+- **为何走 fork**：API 核对 `Wuyou1011` 对团队仓库 `push=false / admin=false`，无直接推送权限；使用已有 fork `Wuyou1011/Zhaojian-A-Multimodal-Agent-for-Daily-Mind-Body-State` 开 PR（GitHub 标准贡献流程）。主仓库已新增 `fork` remote。
+- **为何基于最新 main**：`main` 已由 #21 / #22 推进到 `6866c7f`，队友重写了 `web/student.js`、`web/data.js` 并新增「健康趋势」页（`vitals.js`）。交付分支基于 `6866c7f`，只新增文件，PR 零冲突。W 本周对 3 个 js 的改动（+65 / −17 行）基于旧提交 `a6adf7f`，**未直接提交**，以 `docs/W/W-代码改动补丁-基于a6adf7f.patch` 存档，待 B 决定是否移植；本地改动另存于 `git stash@{0}`。
+- **推送过程**：46 MB 大包连续两次 HTTP 408，改为分批推送（说明文档 → 记录表与 CSV → PNG 每批 3 张）后全部成功，远端与本地 HEAD 一致。
+- **注意**：主仓库当前停在 `w/week1-delivery` 分支；切回 `main` 会让工作区里的 `day1-evidence/`、`docs/W/` 暂时消失（它们已在该分支提交，不会丢失，切回来即可恢复）。桌面「软创」里的完整材料包不受影响。
+
+### 10.1 9.4 打勾表状态更新
+
+- [x] `git add` / `git commit` / `git push`（实际改为推到 fork 分支并开 PR，未直接推 `main`）
+- [x] 交付材料已提交到 PR #23
+- [ ] 把 `W-第7天-验收与演示准备.md` 第八节发给 B，附一页摘要 / 性能记录 / 运行说明
+- [ ] 等 B 打勾第九节第 11 条
+- [ ] 打包时**不要勾选** `软创\Zhaojian-A-Multimodal-Agent-for-Daily-Mind-Body-State`（残缺旧 fork）
