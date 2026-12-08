@@ -1,42 +1,28 @@
 # 照见 · 本地运行说明（W 交付）
 
-> 用途：给 B / X / 其他成员在本机把「照见」跑起来并复现本周成果。不涉及云端部署，不改仓库 `README.md`。  
-> 适用版本：2026-12-06 已保存的本机 demo（`C:\Users\admin\Zhaojian-ddddoki`）。  
-> 本周 W 的验证材料与截图索引见 `day1-evidence\W-第1天性能与数据验证记录.md`。
+本文提供当前仓库的本地演示步骤。第三节起保留 W 于 2026-12-06 在 `a6adf7f` 基础上应用个人补丁后录制的验证记录。60 秒缓存、切页请求 5→0、旧版趋势三档提示和深链修复均对应那次实测。相关补丁见 [W 的代码改动存档](W-代码改动补丁-基于a6adf7f.patch)。
 
----
+## 一、启动当前版本
 
-## 一、环境要求
+在 Windows PowerShell 中进入仓库根目录，使用已安装的 Python 3 创建虚拟环境，安装依赖并启动演示。下面的命令使用单独的演示数据库。
 
-| 项      | 要求                                                                 |
-| ------ | ------------------------------------------------------------------ |
-| 系统     | Windows（本机实测 Win + Edge）                                           |
-| Python | 仓库自带 `.venv`，**不要**用裸 `python`，也**不要**先激活 venv                     |
-| 依赖     | 已在 `.venv` 里装好；换电脑时先执行 `python -m pip install -r requirements.txt` |
-| 端口     | `8767`（被占用时先关掉旧服务，见第九节）                                            |
-| 浏览器    | Edge / Chrome，建议开 DevTools（`F12`）看请求                               |
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe server.py --demo --db .local/w-demo.sqlite3
+```
 
----
+用 Edge 或 Chrome 打开 [本地演示](http://127.0.0.1:8767)。端口已被占用时，可在启动命令末尾加上 `--port 8768`，并在访问地址中使用同一端口。演示结束后，在启动服务的 PowerShell 窗口按 `Ctrl+C`。
 
-## 二、启动（三步）
+## 二、演示当前版本的穿戴数据
 
-1. 打开 **PowerShell**，输入下面第一行并回车（切换到仓库根目录）：
-   ```powershell
-   cd C:\Users\admin\Zhaojian-ddddoki
-   ```
-2. 输入第二行并回车（启动服务）：
-   ```powershell
-   .\.venv\Scripts\python.exe server.py --demo
-   ```
-   > 也可以双击仓库里的 `启动照见.cmd`，但命令行能看到报错，排查更方便。
-3. **这个窗口全程别关**，也别按 `Ctrl+C`。关掉窗口或按 `Ctrl+C` 就等于停服务。
+1. 点击「以学生身份体验」，登录演示账号 `lin`。新建演示数据库时，健康趋势默认显示空状态。
+2. 打开「设备与数据」（`#data`），登记一台演示设备，选择 `day1-evidence/trend-sample.csv`。完成预览后确认导入。
+3. 打开「健康趋势」（`#vitals`），查看步数、心率和睡眠三个指标。
 
-   窗口里出现监听信息后，浏览器打开：
-   ```text
-   http://127.0.0.1:8767
-   ```
+## W 的旧版验证记录（2026-12-06）
 
-## 三、验证启动成功
+### 三、验证启动成功
 
 新开一个 PowerShell，执行：
 
@@ -50,11 +36,11 @@ curl.exe -s "http://127.0.0.1:8767/api/session"
 {"user": null, "demo": true, "desktop_pet": true}
 ```
 
-若提示连接失败，说明服务没起来或端口不对，回到第二节重做。
+若提示连接失败，说明服务没起来或端口不对，按第一节的启动步骤检查。
 
 ---
 
-## 四、演示账号
+### 四、演示账号
 
 密码统一 `ZhaojianDemo1`。登录页「以学生身份体验」按钮**固定登录 `lin`**；要用别的账号，请在「账号」「密码」两个输入框里手填，再点「登录学生端 ↗」。
 
@@ -69,7 +55,7 @@ curl.exe -s "http://127.0.0.1:8767/api/session"
 
 ---
 
-## 五、五条演示路径
+### 五、五条演示路径
 
 | # | 想看什么            | 怎么做                                                                                                                                                       |
 | - | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -83,7 +69,7 @@ curl.exe -s "http://127.0.0.1:8767/api/session"
 
 ---
 
-## 六、CSV 导入格式
+### 六、CSV 导入格式
 
 数据页「穿戴数据」区：**先登记设备**才能导入（没登记会提示「请先登记数据来源设备」）。
 
@@ -110,7 +96,7 @@ time,metric,value
 
 ---
 
-## 七、目录结构
+### 七、目录结构
 
 ```text
 C:\Users\admin\Zhaojian-ddddoki\
@@ -118,7 +104,7 @@ C:\Users\admin\Zhaojian-ddddoki\
 ├─ personal.py          CSV 解析与数据页接口
 ├─ student.py           学生页数据（observations 在这里返回）
 ├─ web\                 前端（app.js / data.js / student.js …）
-├─ .venv\               自带 Python 环境
+├─ .venv\               本机创建的虚拟环境
 ├─ .local\demo.sqlite3  演示数据库（观测在 student_observations）
 └─ day1-evidence\       本周截图、CSV、验证记录
 ```
@@ -127,7 +113,7 @@ C:\Users\admin\Zhaojian-ddddoki\
 
 ---
 
-## 八、常见问题
+### 八、常见问题
 
 | 现象                                | 原因                                       | 处理                                                    |
 | --------------------------------- | ---------------------------------------- | ----------------------------------------------------- |
@@ -147,26 +133,17 @@ C:\Users\admin\Zhaojian-ddddoki\
 
 ---
 
-## 九、停止服务
+### 九、停止服务
 
-**别只关终端窗口**——服务是分离启动的，窗口关了进程可能还在后台跑，浏览器页面照样能用。
+在启动该演示服务的终端按 Ctrl+C。使用启动时指定的端口，可查看服务是否仍在监听。
 
-- 窗口还在：切过去按一次 **`Ctrl + C`**。
-- 窗口已关 / 按了没用：新开 PowerShell 执行（只杀本项目的 `server.py`，不会误伤别的 python）：
-  ```powershell
-  Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -like '*server.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
-  ```
-- 确认已停：
-  ```powershell
-  Get-NetTCPConnection -LocalPort 8767 -State Listen
-  ```
-  没有任何输出即已停止；或 `curl.exe -s -m 3 "http://127.0.0.1:8767/api/session"` 报连接失败。
-
-> 已经打开的浏览器标签页不会自动变白，那是浏览器里渲染好的 DOM；刷新或点按钮才会报「无法连接照见服务…」。直接关掉标签页即可。
+```powershell
+Get-NetTCPConnection -LocalPort 8767 -State Listen
+```
 
 ---
 
-## 十、证据索引（`day1-evidence\`）
+### 十、证据索引（`day1-evidence\`）
 
 | 类别           | 文件                                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------------- |
